@@ -23,3 +23,25 @@ jobs:
 
       - name: Lancer les tests
         run: # à toi
+
+          docker-check:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Construire l'image
+        run: # à toi : docker build avec le tag application-tp:ci
+
+      - name: Démarrer le conteneur
+        run: # à toi : docker run -d, nom application-tp-ci, port 8080:8000
+
+      - name: Attendre que /health réponde
+        run: |
+          for i in $(seq 1 15); do
+            curl -fs http://localhost:8080/health && exit 0
+            sleep 2
+          done
+          docker logs application-tp-ci
+          exit 1
