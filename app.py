@@ -11,7 +11,7 @@ TICKETS = [
 
 @app.route("/health")
 def health():
-    return jsonify({"status": "ko"})
+    return jsonify({"status": "ok"})
 
 
 @app.route("/version")
