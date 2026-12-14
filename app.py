@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, jsonify
 
 app = Flask(__name__)
@@ -16,7 +18,10 @@ def health():
 
 @app.route("/version")
 def version():
-    return jsonify({"version": "1.0.0"})
+    return jsonify({
+        "version": "1.0.0",
+        "commit": os.environ.get("APP_COMMIT", "dev"),
+    })
 
 
 @app.route("/tickets")
